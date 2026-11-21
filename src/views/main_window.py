@@ -6,7 +6,7 @@ import pygame
 
 from config import HARDWARE_SCREEN_SIZE, IS_FULL_SCREEN
 
-from .mouse import Mouse
+from ._mouse import Mouse
 from .displayer import Displayer
 from .сolormaps import Viridis
 

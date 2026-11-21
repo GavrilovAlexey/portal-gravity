@@ -13,5 +13,9 @@ class PhysicalObject(ABC):
         pass
 
     @abstractmethod
-    def updated_object(self, field_strengths: Callable[[cp.ndarray], cp.ndarray], dt: float) -> "PhysicalObject":
+    def get_updated_version(
+            self,
+            field_strengths: Callable[[cp.ndarray], cp.ndarray],
+            dt: cp.float32
+    ) -> PhysicalObject:
         pass

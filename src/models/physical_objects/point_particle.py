@@ -22,9 +22,12 @@ class PointParticle(PhysicalObject):
         return cp.where(cp.equal(points, self._position), cp.zeros_like(points),
                         G * self._mass / cp.conj(self._position - points))
 
-    def updated_object(self, field_strengths: Callable[[cp.ndarray], cp.ndarray], dt: float) -> "PointParticle":
+    def get_updated_version(
+            self,
+            field_strengths: Callable[[cp.ndarray], cp.ndarray],
+            dt: cp.float32,
+    ) -> PointParticle:
         acceleration = field_strengths(cp.array([self._position]))[0]
-
         updated_position = self._position + self._velocity * dt
         updated_velocity = self._velocity + acceleration * dt
         return PointParticle(updated_position, updated_velocity, self._mass)

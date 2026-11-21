@@ -12,6 +12,7 @@ class Solver:
         self._engine = engine
 
     def solve(self):
+        calculator = self._engine.calculator
         if not self._engine.portals:
             return
 
@@ -23,15 +24,19 @@ class Solver:
         potential_differences_coefficients = cp.hstack([
             portal.potential_differences_coefficients(first_points, second_points) for portal in self._engine.portals
         ])
-        potential_differences = -(self._engine.non_portal_complex_potentials(first_points).real -
-                                  self._engine.non_portal_complex_potentials(second_points).real)
+        potential_differences = (
+                calculator.non_portal_complex_potentials(second_points).real -
+                calculator.non_portal_complex_potentials(first_points).real
+        )
 
         flux_differences_coefficients = cp.hstack([
             portal.flux_differences_coefficients(
                 first_points, second_points, first_normals, second_normals) for portal in self._engine.portals
         ])
-        flux_differences = -((self._engine.non_portal_field_strengths(first_points) * cp.conj(first_normals)).real -
-                             (self._engine.non_portal_field_strengths(second_points) * cp.conj(second_normals)).real)
+        flux_differences = (
+                (calculator.non_portal_field_strengths(second_points) * cp.conj(second_normals)).real -
+                (calculator.non_portal_field_strengths(first_points) * cp.conj(first_normals)).real
+        )
 
         coefficient_matrix = cp.vstack((potential_differences_coefficients, flux_differences_coefficients))
         rhs_vector = cp.hstack((potential_differences, flux_differences))
