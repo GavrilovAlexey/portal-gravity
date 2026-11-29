@@ -42,6 +42,11 @@ class PortalCurve(PhysicalObject, ABC):
         self.field_strengths(second_points, values)
         out -= (values * np.conj(second_normals)).real()
 
+    @property
+    @abstractmethod
+    def segments(self) -> npt.NDArray[np.float32]:
+        pass
+
     @abstractmethod
     def points(self, ts: npt.NDArray[np.float32]) -> npt.NDArray[np.complex64]:
         pass

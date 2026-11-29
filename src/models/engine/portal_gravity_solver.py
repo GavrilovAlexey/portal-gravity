@@ -22,15 +22,17 @@ class PortalGravitySolver:
         second_points = np.concatenate([portal.second_points for portal in portals])
         first_normals = np.concatenate([portal.first_normals for portal in portals])
         second_normals = np.concatenate([portal.second_normals for portal in portals])
-        number_of_parameters = first_points.size * 4
 
-        coefficient_matrix = cp.zeros((number_of_parameters, number_of_parameters), cp.float32)
+        number_of_equations = first_points.size * 4
+        number_of_parameters = sum(portal.number_of_parameters for portal in portals)
+
+        coefficient_matrix = cp.zeros((number_of_equations, number_of_parameters), cp.float32)
 
         index = 0
         for portal in portals:
             portal.potential_difference_coefficients(
                 first_points, second_points,
-                coefficient_matrix[:number_of_parameters // 2, index:index + portal.number_of_parameters]
+                coefficient_matrix[:number_of_equations // 2, index:index + portal.number_of_parameters]
             )
             index += portal.number_of_parameters
 
@@ -38,21 +40,25 @@ class PortalGravitySolver:
         for portal in portals:
             portal.flux_difference_coefficients(
                 first_points, second_points, first_normals, second_normals,
-                coefficient_matrix[number_of_parameters // 2:, index:index + portal.number_of_parameters]
+                coefficient_matrix[number_of_equations // 2:, index:index + portal.number_of_parameters]
             )
             index += portal.number_of_parameters
 
-        rhs_vector = np.zeros(number_of_parameters, np.float32)
+        rhs_vector = np.zeros(number_of_equations, np.float32)
 
         calculator.potential_differences(
-            first_points, second_points, rhs_vector[:first_points.size])
-        rhs_vector[first_points.size:first_points.size * 2] = rhs_vector[:first_points.size]
+            first_points, second_points, rhs_vector[:number_of_equations // 4])
+        rhs_vector[number_of_equations // 4:number_of_equations // 4 * 2] = rhs_vector[:number_of_equations // 4]
 
         calculator.flux_differences(
-            first_points, second_points, first_normals, second_normals, rhs_vector[first_points.size * 3:])
-        rhs_vector[first_points.size * 2:first_points.size * 3] = rhs_vector[first_points.size * 3:]
+            first_points, second_points, first_normals, second_normals, rhs_vector[number_of_equations // 4 * 3:])
+        rhs_vector[number_of_equations // 2:number_of_equations // 4 * 3] = rhs_vector[number_of_equations // 4 * 3:]
 
-        parameters = cp.linalg.solve(coefficient_matrix, -cp.asarray(rhs_vector))
+        rhs_vector = -cp.asarray(rhs_vector)
+        rhs_vector = coefficient_matrix.T @ rhs_vector
+        coefficient_matrix = coefficient_matrix.T @ coefficient_matrix
+
+        parameters = cp.linalg.solve(coefficient_matrix, rhs_vector)
         index = 0
         for portal in portals:
             portal.parameters = parameters[index:index + portal.number_of_parameters]

@@ -2,6 +2,7 @@ import numpy as np
 import numpy.typing as npt
 import cupy as cp
 
+from config import TOLERANCE
 from models.physical_objects import PortalCurve
 
 
@@ -10,11 +11,8 @@ class Portal:
         self._first_portal_curve = first_portal_curve
         self._second_portal_curve = second_portal_curve
 
-        self._ts = np.linspace(
-            2 / self.number_of_parameters,
-            1 - 2 / self.number_of_parameters,
-            self.number_of_parameters // 4
-        ).astype(np.float32)
+        self._ts: npt.NDArray[np.float32]
+        self._generate_ts()
 
     def potential_difference_coefficients(
             self,
@@ -69,6 +67,18 @@ class Portal:
             first_points, second_points, first_normals, second_normals, are_identical,
             out[first_points.size:, self._first_portal_curve.number_of_parameters:]
         )
+
+    def _generate_ts(self):
+        segments = sorted(list(set(self._first_portal_curve.segments) | set(self._second_portal_curve.segments)))
+
+        filtered_segments = [segments[0]]
+        for i in range(1, len(segments)):
+            if segments[i] - filtered_segments[-1] > 2 * TOLERANCE:
+                filtered_segments.append(segments[i])
+
+        ts = [(filtered_segments[i] + filtered_segments[i - 1]) / 2 for i in range(1, len(filtered_segments))]
+        self._ts = np.array(ts)
+
     @property
     def first_portal_curve(self):
         return self._first_portal_curve

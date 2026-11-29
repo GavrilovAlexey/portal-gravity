@@ -16,7 +16,8 @@ class PolygonalChainPortalCurve(PolygonalChain, PortalCurve, ABC):
         PortalCurve.__init__(self, 2 * (len(self._vertices) - 1), is_inverted)
 
         self._collocation_ts = np.cumsum(np.abs(self._ends - self._starts), dtype=np.float32)
-        self._collocation_ts = np.insert(self._collocation_ts, 0, 0) / self._collocation_ts[-1]
+        self._length = self._collocation_ts[-1]
+        self._collocation_ts = np.insert(self._collocation_ts, 0, 0) / self._length
 
     def points(self, ts: npt.NDArray[np.float32]) -> npt.NDArray[np.complex64]:
         real = np.interp(ts, self._collocation_ts, self._vertices.real).astype(np.float32)
@@ -27,7 +28,8 @@ class PolygonalChainPortalCurve(PolygonalChain, PortalCurve, ABC):
         indexes = np.searchsorted(self._collocation_ts, ts, side='right') - 1
         starts = self._starts[indexes]
         ends = self._ends[indexes]
-        return (ends - starts) * 1j * (-1 if self._is_inverted else 1)
+        directions = ends - starts
+        return directions / np.abs(directions) * self._length * 1j * (-1 if self._is_inverted else 1)
 
     def complex_potentials(self, points: cp.ndarray, out: cp.ndarray):
         complex_potentials_kernel(
@@ -67,6 +69,10 @@ class PolygonalChainPortalCurve(PolygonalChain, PortalCurve, ABC):
         )
         monopole_flux_difference_coefficients_kernel(*arguments, out[:, :self._number_of_parameters // 2])
         dipole_flux_difference_coefficients_kernel(*arguments, out[:, self._number_of_parameters // 2:])
+
+    @property
+    def segments(self) -> npt.NDArray[np.float32]:
+        return self._collocation_ts.copy()
 
     @property
     def _starts(self) -> npt.NDArray[np.complex64]:
