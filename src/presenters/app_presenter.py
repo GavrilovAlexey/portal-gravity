@@ -36,9 +36,9 @@ class AppPresenter:
         self.engine.external_field = -10j
         self.engine.add_portal(Portal(
             StationaryPolygonalChainPortalCurve(
-                np.array([0.04 * i - 2 + 1.25j for i in range(101)], np.complex64), False),
+                np.array([0.08 * i - 2 + 1.25j for i in range(51)], np.complex64), False),
             StationaryPolygonalChainPortalCurve(
-                np.array([-2 - 1.5j, 2 - 1.5j], np.complex64), False)
+                np.array([0.08 * i - 2 - 1.25j for i in range(51)], np.complex64), False)
         ))
         self.engine.portal_gravity_solver.solve()
 

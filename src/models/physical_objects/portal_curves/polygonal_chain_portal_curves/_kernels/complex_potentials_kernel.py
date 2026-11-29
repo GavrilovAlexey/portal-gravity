@@ -10,7 +10,7 @@ complex_potentials_kernel = cp.ElementwiseKernel(
 
         for (int j = 0; j < n; j++) {
             l = abs(ends[j] - starts[j]);
-            norm_direct = (ends[j] - starts[j]) /  l;
+            norm_direct = (ends[j] - starts[j]) / l;
 
             z = (point - starts[j]) * conj(norm_direct);
 

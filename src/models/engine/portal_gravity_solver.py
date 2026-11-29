@@ -55,10 +55,16 @@ class PortalGravitySolver:
         rhs_vector[number_of_equations // 2:number_of_equations // 4 * 3] = rhs_vector[number_of_equations // 4 * 3:]
 
         rhs_vector = -cp.asarray(rhs_vector)
-        rhs_vector = coefficient_matrix.T @ rhs_vector
-        coefficient_matrix = coefficient_matrix.T @ coefficient_matrix
 
+        norms = cp.linalg.norm(coefficient_matrix, axis=1)
+        coefficient_matrix /= norms[:, cp.newaxis]
+        rhs_vector /= norms
+
+        if coefficient_matrix.shape[0] != coefficient_matrix.shape[1]:
+            rhs_vector = coefficient_matrix.T @ rhs_vector
+            coefficient_matrix = coefficient_matrix.T @ coefficient_matrix
         parameters = cp.linalg.solve(coefficient_matrix, rhs_vector)
+
         index = 0
         for portal in portals:
             portal.parameters = parameters[index:index + portal.number_of_parameters]

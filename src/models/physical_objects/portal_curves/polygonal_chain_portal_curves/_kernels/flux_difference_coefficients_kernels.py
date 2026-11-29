@@ -6,7 +6,7 @@ monopole_flux_difference_coefficients_kernel = cp.ElementwiseKernel(
     preamble="#define PI 3.1415927410125732f",
     operation="""
         T l = abs(end - start);
-        X norm_direct = (end - start) /  l;
+        X norm_direct = (end - start) / l;
         X z1 = (first_point - start) * conj(norm_direct), z2 = (second_point - start) * conj(norm_direct), term;
         
         term = log(X(1, 0) - l / conj(z1));
@@ -27,7 +27,7 @@ dipole_flux_difference_coefficients_kernel = cp.ElementwiseKernel(
     out_params="T coefficient",
     operation="""
         T l = abs(end - start);
-        X norm_direct = (end - start) /  l;
+        X norm_direct = (end - start) / l;
         X z1 = (first_point - start) * conj(norm_direct), z2 = (second_point - start) * conj(norm_direct);
 
         coefficient += (X(0, l) / conj(z1 * (z1 - l)) * norm_direct * conj(first_normal)).real();
