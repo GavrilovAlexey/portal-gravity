@@ -1,5 +1,5 @@
 from .engine import Engine
-from .solver import Solver
 from .calculator import Calculator
+from .portal_gravity_solver import PortalGravitySolver
 
-__all__ = ["Engine", "Solver", "Calculator"]
+__all__ = ["Engine", "Calculator", "PortalGravitySolver"]

@@ -1,11 +1,19 @@
-from .curves import Curve, ContinuousCurve, DiscreteCurve
-from .physical_objects import PhysicalObject, PointParticle
-from .portals import Portal, P0Portal
-from .engine import Engine, Solver, Calculator
+from .engine import *
+from .geometric_objects import *
+from .physical_objects import *
+from .portal import Portal
 
 __all__ = [
-    "Curve", "ContinuousCurve", "DiscreteCurve",
-    "PhysicalObject", "PointParticle",
-    "Portal", "P0Portal",
-    "Engine", "Solver", "Calculator"
+    "Engine", "Calculator", "PortalGravitySolver",
+
+    "GeometricObject",
+    "Point", "StationaryPoint", "DynamicPoint",
+    "PolygonalChain", "StationaryPolygonalChain", "RigidPolygonalChain",
+
+    "PhysicalObject",
+    "PointParticle", "StationaryPointParticle", "DynamicPointParticle",
+    "PortalCurve",
+    "PolygonalChainPortalCurve", "StationaryPolygonalChainPortalCurve", "RigidPolygonalChainPortalCurve",
+
+    "Portal"
 ]

@@ -1,6 +1,5 @@
 import sys
 import numpy as np
-import cupy as cp
 import pygame
 
 from config import TOLERANCE, FPS
@@ -24,7 +23,7 @@ class AppPresenter:
         self.engine = engine
         self.main_window = main_window
 
-        self.virtual_screen = VirtualScreen(2 * self.main_window.size.astype(np.float64) * TOLERANCE)
+        self.virtual_screen = VirtualScreen(2 * self.main_window.size.astype(np.float32) * TOLERANCE)
 
         self.heatmap = Heatmap(
             MagnitudeOfField(self.engine),
@@ -34,13 +33,14 @@ class AppPresenter:
 
         self.clock = pygame.time.Clock()
 
-        self.engine.add_physical_object(PointParticle(0, 0.5 + 0.5j, 5e10))
-        self.engine.add_portal(P0Portal(
-            DiscreteCurve(cp.array([-2 - 1j, -2 + 1j], dtype=cp.complex64)),
-            DiscreteCurve(cp.array([2 - 1j, 2 + 1j], dtype=cp.complex64)),
-            False, 100
+        self.engine.external_field = -10j
+        self.engine.add_portal(Portal(
+            StationaryPolygonalChainPortalCurve(
+                np.array([(0.04 * i - 3) + 1.5j for i in range(101)], np.complex64), False),
+            StationaryPolygonalChainPortalCurve(
+                np.array([(0.04 * i - 1) - 1.5j for i in range(101)], np.complex64), False)
         ))
-        self.engine.solver.solve()
+        self.engine.portal_gravity_solver.solve()
 
     def mainloop(self):
         while True:

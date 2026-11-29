@@ -1,21 +1,36 @@
 from abc import ABC, abstractmethod
-from typing import Callable
+import numpy as np
+import numpy.typing as npt
 import cupy as cp
 
+from models.geometric_objects import GeometricObject
 
-class PhysicalObject(ABC):
+
+class PhysicalObject(GeometricObject, ABC):
     @abstractmethod
-    def complex_potentials(self, points: cp.ndarray) -> cp.ndarray:
+    def complex_potentials(self, points: cp.ndarray, out: cp.ndarray):
         pass
 
     @abstractmethod
-    def field_strengths(self, points: cp.ndarray) -> cp.ndarray:
+    def field_strengths(self, points: cp.ndarray, out: cp.ndarray):
         pass
 
     @abstractmethod
-    def get_updated_version(
+    def potential_differences(
             self,
-            field_strengths: Callable[[cp.ndarray], cp.ndarray],
-            dt: cp.float32
-    ) -> PhysicalObject:
+            first_points: npt.NDArray[np.complex64],
+            second_points: npt.NDArray[np.complex64],
+            out: npt.NDArray[np.float32]
+    ):
+        pass
+
+    @abstractmethod
+    def flux_differences(
+            self,
+            first_points: npt.NDArray[np.complex64],
+            second_points: npt.NDArray[np.complex64],
+            first_normals: npt.NDArray[np.complex64],
+            second_normals: npt.NDArray[np.complex64],
+            out: npt.NDArray[np.float32]
+    ):
         pass

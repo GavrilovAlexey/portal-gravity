@@ -7,7 +7,7 @@ from ._heatmap_quantities import HeatmapQuantity
 
 
 class Heatmap:
-    __slots__ = ["_displayed_quantity", "_virtual_screen", "_hardware_screen_size", "_grid"]
+    __slots__ = ["_displayed_quantity", "_virtual_screen", "_hardware_screen_size", "_grid", "_values"]
 
     def __init__(
             self,
@@ -18,9 +18,10 @@ class Heatmap:
         self._displayed_quantity = displayed_quantity
 
         self._virtual_screen = virtual_screen
-
         self._hardware_screen_size = hardware_screen_size.copy()
         self._generate_grid()
+
+        self._values = cp.zeros_like(self._grid, cp.float32)
 
     def _generate_grid(self):
         x_axis = cp.linspace(
@@ -35,4 +36,6 @@ class Heatmap:
 
     @property
     def values(self) -> cp.ndarray:
-        return self._displayed_quantity.calculate(self._grid)
+        self._values.fill(0)
+        self._displayed_quantity.calculate(self._grid, self._values)
+        return self._values

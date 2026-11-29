@@ -1,7 +1,7 @@
 import numpy as np
 
-G = 6.67430e-11
-TOLERANCE = 1e-6
+G = np.float32(6.67430e-11)
+TOLERANCE = np.float32(1e-6)
 
 INITIAL_SUBSTEPS_PER_FRAME = 4
 INITIAL_SUBSTEP_DT = 0.01
