@@ -14,7 +14,7 @@ from ._heatmap import Heatmap
 
 
 class AppPresenter:
-    __slots__ = ["_input_handler", "_renderer", "engine", "main_window", "virtual_screen", "heatmap", "clock"]
+    __slots__ = ("_input_handler", "_renderer", "engine", "main_window", "virtual_screen", "heatmap", "clock")
 
     def __init__(self, engine: Engine, main_window: MainWindow):
         self._input_handler = InputHandler(self)
@@ -36,9 +36,9 @@ class AppPresenter:
         self.engine.external_field = -10j
         self.engine.add_portal(Portal(
             StationaryPolygonalChainPortalCurve(
-                np.array([0.08 * i - 2 + 1.25j for i in range(51)], np.complex64), False),
+                np.array([0.2 * i - 2 + 1.25j for i in range(21)], np.complex64), False),
             StationaryPolygonalChainPortalCurve(
-                np.array([0.08 * i - 2 - 1.25j for i in range(51)], np.complex64), False)
+                np.array([0.2 * i - 2 - 1.25j for i in range(21)], np.complex64), False)
         ))
         self.engine.portal_gravity_solver.solve()
 

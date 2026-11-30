@@ -8,6 +8,8 @@ if TYPE_CHECKING:
 
 
 class Mouse:
+    __slots__ = ("_position", "_is_LBM_pressed")
+
     def __init__(self):
         self._position = None
         self._find_mouse_position()

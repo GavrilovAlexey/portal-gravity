@@ -7,7 +7,7 @@ if TYPE_CHECKING:
 
 
 class InputHandler:
-    __slots__ = ["_app_presenter"]
+    __slots__ = ("_app_presenter",)
 
     def __init__(self, app_presenter: "AppPresenter"):
         self._app_presenter = app_presenter

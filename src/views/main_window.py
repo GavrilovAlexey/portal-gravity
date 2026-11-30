@@ -15,7 +15,7 @@ if TYPE_CHECKING:
 
 
 class MainWindow:
-    __slots__ = ["displayer", "hardware_screen", "mouse", "colormap"]
+    __slots__ = ("displayer", "hardware_screen", "mouse", "colormap")
 
     def __init__(self):
         self.displayer = Displayer(self)
@@ -30,7 +30,7 @@ class MainWindow:
         pygame.display.set_caption("Portal Gravity")
 
         self.mouse = Mouse()
-        self.colormap = Viridis(0, 20)
+        self.colormap = Viridis(0, 30)
 
     def handle_input(self, input_handler: "InputHandler"):
         for event in pygame.event.get():
