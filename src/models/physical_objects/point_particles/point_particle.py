@@ -1,9 +1,9 @@
-from abc import ABC
+from abc import ABC, abstractmethod
 import numpy as np
 import numpy.typing as npt
 import cupy as cp
 
-from config import G
+from config import G, TOLERANCE
 from models.geometric_objects import Point
 from models.physical_objects import PhysicalObject
 
@@ -17,7 +17,8 @@ class PointParticle(Point, PhysicalObject, ABC):
         out += G * self._mass * cp.log(self._position - points)
 
     def field_strengths(self, points: cp.ndarray, out: cp.ndarray):
-        out += G * self._mass / cp.conj(self._position - points)
+        out += cp.where(cp.abs(self._position - points) <= TOLERANCE, np.complex64(0),
+                        G * self._mass / cp.conj(self._position - points))
 
     def potential_differences(
             self,

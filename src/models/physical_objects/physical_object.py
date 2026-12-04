@@ -34,3 +34,17 @@ class PhysicalObject(GeometricObject, ABC):
             out: npt.NDArray[np.float32]
     ):
         pass
+
+    @abstractmethod
+    def update_velocity(self, dt: float, accelerations: npt.NDArray[np.complex64]):
+        pass
+
+    @property
+    @abstractmethod
+    def number_of_acceleration_points(self) -> int:
+        pass
+
+    @property
+    @abstractmethod
+    def acceleration_points(self) -> npt.NDArray[np.complex64]:
+        pass

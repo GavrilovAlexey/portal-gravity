@@ -30,7 +30,7 @@ class MainWindow:
         pygame.display.set_caption("Portal Gravity")
 
         self.mouse = Mouse()
-        self.colormap = Viridis(0, 30)
+        self.colormap = Viridis(0, 15)
 
     def handle_input(self, input_handler: "InputHandler"):
         for event in pygame.event.get():

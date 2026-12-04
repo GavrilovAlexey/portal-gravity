@@ -3,7 +3,7 @@ import numpy as np
 import numpy.typing as npt
 
 if TYPE_CHECKING:
-    from src.presenters import AppPresenter
+    from presenters import AppPresenter
 
 
 class InputHandler:

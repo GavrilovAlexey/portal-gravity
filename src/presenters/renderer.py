@@ -1,8 +1,7 @@
 from typing import TYPE_CHECKING
 import pygame
 
-from src.models import DynamicPointParticle
-from src.views import Displayer
+from views import Displayer
 
 if TYPE_CHECKING:
     from src.presenters import AppPresenter

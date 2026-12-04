@@ -3,7 +3,7 @@ import numpy as np
 G = np.float32(6.67430e-11)
 TOLERANCE = np.float32(1e-6)
 
-INITIAL_SUBSTEPS_PER_FRAME = 4
+INITIAL_SUBSTEPS_PER_FRAME = 1
 INITIAL_SUBSTEP_DT = 0.01
 
 INITIAL_VIRTUAL_SCREEN_CENTER = np.array([0, 0], dtype=np.float64)
